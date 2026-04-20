@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pison AI Agent — Research Documentation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <a href="#about">About</a>
+    <a href="#how">How It Works</a>
+    <a href="#research">Research</a>
+    <a href="#api">API</a>
+    <a href="#stack">Stack</a>
+  </nav>
+
+  <!-- 1. Hero -->
+  <section id="hero">
+    <h1>Pison AI Agent</h1>
+    <p class="tagline">A physiological coaching agent built on Pison wearable data.</p>
+    <p class="quote">"Reads your biometric data. Thinks offline. Coaches you over iMessage."</p>
+    <p class="subtitle">MIT Media Lab &middot; MAS.664 &middot; Spring 2026 &middot; Daniel Tecum-Puac &amp; Jerry Chen</p>
+  </section>
+
+  <!-- 2. About Pison -->
+  <section id="about">
+    <h2>About Pison</h2>
+    <p>Pison makes wearable devices that capture physiological signals — HRV, strain, recovery, sleep quality, and circadian rhythm data. The Pison AI Agent is a coaching system built on top of that data. It reads your biometric signals, analyzes them through a deterministic science pipeline, and delivers personalized coaching over iMessage.</p>
+    <p>The agent operates on two paths. An offline path runs every few hours: it ingests wearable data, runs an 18-module physiological analysis, builds a structured briefing from the results, and stores it. An online path fires in under a second: when you send an iMessage, the agent loads your briefing and conversation history, reasons about your current state, and replies — in plain text, the way iMessage expects.</p>
+    <p>The coaching relationship evolves over time. Early conversations report raw data clearly. As the agent learns your patterns, it starts identifying trends, making predictions, and communicating more compactly. The relationship stage is determined by message count and data freshness — the agent always knows whether this is message 3 or message 50.</p>
+  </section>
+
+  <!-- 3. How It Works -->
+  <section id="how">
+    <h2>How It Works</h2>
+
+    <div class="flow-block">
+      <pre>OFFLINE PATH  (every 6 hours)
+─────────────────────────────────────────────────────
+Pison Device → Raw Signals
+  → 18-Module Analysis Pipeline
+    (readiness, HRV, strain, sleep, circadian, patterns)
+  → Longitudinal Statistics
+    (90-day trends, strain/recovery correlation, circadian model)
+  → AI-Generated Briefing  →  Stored in Database</pre>
+    </div>
+
+    <div class="flow-block">
+      <pre>ONLINE PATH  (per iMessage, target &lt; 1 second)
+─────────────────────────────────────────────────────
+User sends iMessage
+  → Load briefing + conversation history from Database
+  → AI Coach (reasoning over your current physiological state)
+  → Plain-text iMessage reply</pre>
+    </div>
+
+    <p>The offline path handles the expensive work so the online path stays fast. The analysis pipeline models your circadian performance rhythm, tracks HRV night profiles, computes strain-recovery balance, and aligns self-reported wellbeing against measured signals. This structured briefing — not a raw data dump — is what the coach actually reads when you text.</p>
+  </section>
+
+  <!-- 4. Research Findings -->
+  <section id="research">
+    <h2>Research Findings</h2>
+    <p class="section-subtitle">Experiments run at MIT Media Lab, Spring 2026</p>
+
+    <h3>Context Architecture (HW7)</h3>
+    <p>We evaluated how different context structures affect coaching quality — raw biometric snapshots vs. structured briefings, single-session vs. 90-day longitudinal history, and schema versioning with data freshness guards. All three experiments ran on real biometric data from two Pison users. Structured briefings produced measurably better coaching responses. Longitudinal history beyond 30 days added meaningful signal. Schema versioning proved necessary to prevent stale data from corrupting advice.</p>
+
+    <div class="image-grid">
+      <figure class="img-card">
+        <img src="assets/ready_score_trajectory.png" alt="90-day READY% trajectory">
+        <figcaption>90-day READY% trajectory</figcaption>
+      </figure>
+      <figure class="img-card">
+        <img src="assets/hrv_night_profile.png" alt="HRV night profile">
+        <figcaption>HRV night profile</figcaption>
+      </figure>
+      <figure class="img-card">
+        <img src="assets/strain_vs_recovery.png" alt="Strain vs. recovery balance">
+        <figcaption>Strain vs. recovery balance</figcaption>
+      </figure>
+    </div>
+
+    <h3>Scale Experiments (HW8)</h3>
+    <p>We stress-tested the system with 30 simulated agent instances sharing a single deployment, measuring concurrent throughput, offline sync scale, and prompt cache economics.</p>
+
+    <div class="image-grid-2">
+      <figure class="img-card">
+        <img src="assets/circadian_performance_curve.png" alt="Circadian performance curve">
+        <figcaption>Circadian performance curve</figcaption>
+      </figure>
+      <figure class="img-card">
+        <img src="assets/stress_sleepiness_heatmap.png" alt="Stress/sleepiness heatmap">
+        <figcaption>Stress/sleepiness heatmap</figcaption>
+      </figure>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Experiment</th>
+            <th>Variable</th>
+            <th>Finding</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Concurrent load</td>
+            <td>1–30 simultaneous iMessage replies</td>
+            <td>DB connection pool saturates at N&gt;10 — one-line config fix</td>
+          </tr>
+          <tr>
+            <td>Offline sync scale</td>
+            <td>Serial vs. concurrent briefing generation for N=1–30</td>
+            <td>Concurrent 21&times; faster at N=30 (23s vs 8 min), zero rate-limit errors</td>
+          </tr>
+          <tr>
+            <td>Prompt cache hit rate</td>
+            <td>Cache economics across 30-user population</td>
+            <td>97% hit rate at N=30 — 81% cost reduction vs. no caching</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. API Reference -->
+  <section id="api">
+    <h2>API Reference</h2>
+
+    <div class="callout">
+      This API is not publicly accessible. Endpoints are authenticated or webhook-gated. Documented here for research transparency.
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Endpoint</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>POST</td>
+            <td>/webhook/linq</td>
+            <td>Receives incoming iMessages and triggers the coaching response</td>
+          </tr>
+          <tr>
+            <td>GET</td>
+            <td>/auth/google/start</td>
+            <td>Initiates Google Calendar OAuth flow</td>
+          </tr>
+          <tr>
+            <td>GET</td>
+            <td>/auth/google/callback</td>
+            <td>OAuth callback — stores calendar access token</td>
+          </tr>
+          <tr>
+            <td>GET</td>
+            <td>/health</td>
+            <td>Service health check</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The agent is a closed loop between Pison wearable hardware, the Linq iMessage platform, and Anthropic's Claude API. It is not open for external access.</p>
+  </section>
+
+  <!-- 6. Tech Stack -->
+  <section id="stack">
+    <h2>Tech Stack</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Layer</th>
+            <th>Technology</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Coaching AI</td>
+            <td>Anthropic Claude</td>
+          </tr>
+          <tr>
+            <td>Wearable Data</td>
+            <td>Pison devices via Google BigQuery</td>
+          </tr>
+          <tr>
+            <td>iMessage Delivery</td>
+            <td>Linq API</td>
+          </tr>
+          <tr>
+            <td>Backend</td>
+            <td>FastAPI + Python</td>
+          </tr>
+          <tr>
+            <td>Database</td>
+            <td>PostgreSQL</td>
+          </tr>
+          <tr>
+            <td>Scheduling</td>
+            <td>APScheduler</td>
+          </tr>
+          <tr>
+            <td>Hosting</td>
+            <td>Railway</td>
+          </tr>
+          <tr>
+            <td>Observability</td>
+            <td>Langfuse</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>Built at MIT Media Lab &middot; MAS.664 Intelligent Multimodal Machines &middot; Spring 2026</p>
+    <p>Daniel Tecum-Puac &middot; Jerry Chen</p>
+  </footer>
+
+</body>
+</html>
