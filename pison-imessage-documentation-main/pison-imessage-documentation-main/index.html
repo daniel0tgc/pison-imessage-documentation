@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pison AI Agent — Research Documentation</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,500&family=JetBrains+Mono:wght@400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand" aria-label="Pison AI Agent">
+        <svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true">
+          <circle cx="11" cy="11" r="10" fill="#c96442"/>
+          <path d="M11 5 L14 11 L11 17 L8 11 Z" fill="#faf9f5"/>
+        </svg>
+        <span>Pison</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#research">Research</a>
+        <a href="#stack">Stack</a>
+        <a href="#api">API</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero container" id="top">
+    <div class="eyebrow">MIT Media Lab · MAS.664 · Spring 2026</div>
+    <h1>
+      A physiological coaching agent, <em>built on Pison wearable data.</em>
+    </h1>
+    <p class="lede">
+      It reads biometric signals, thinks offline, and coaches you over iMessage.
+      A deterministic science pipeline paired with Claude, quietly working in the background.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#how">How it works</a>
+      <a class="btn btn-secondary" href="#research">See the findings</a>
+    </div>
+
+    <figure class="hero-figure" style="margin-top: 56px;">
+      <img src="assets/ready_score_trajectory.png" alt="90-day READY% trajectory" />
+    </figure>
+  </section>
+
+  <!-- About -->
+  <section class="container" id="about">
+    <div class="section-head">
+      <div class="eyebrow">About</div>
+      <h2>A thoughtful companion for the signals your body is already sending.</h2>
+    </div>
+    <p class="prose">
+      Pison makes wearable devices that capture physiological signals — HRV, strain,
+      recovery, sleep quality, and circadian rhythm. The Pison AI Agent is a coaching
+      system built on top of that data. It reads your biometric signals, analyzes them
+      through a deterministic science pipeline, and delivers personalized coaching over
+      iMessage. No app. No dashboard. Just a conversation.
+    </p>
+  </section>
+
+  <hr class="hr" />
+
+  <!-- Features -->
+  <section class="container">
+    <div class="section-head">
+      <div class="eyebrow">What it offers</div>
+      <h2>Six things the agent does quietly, every day.</h2>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature">
+        <h3>Wearable ingestion</h3>
+        <p>HRV, strain, recovery, sleep, and circadian data flow in continuously from Pison devices via Google BigQuery.</p>
+      </div>
+      <div class="feature">
+        <h3>18-module analysis</h3>
+        <p>A deterministic science layer producing readiness scores, HRV night profiles, and strain–recovery balance.</p>
+      </div>
+      <div class="feature">
+        <h3>iMessage coaching</h3>
+        <p>Plain-text replies, sent the way iMessage expects. The interface is the conversation.</p>
+      </div>
+      <div class="feature">
+        <h3>90-day memory</h3>
+        <p>Longitudinal trend detection across months — not just what your body is doing today.</p>
+      </div>
+      <div class="feature">
+        <h3>Sub-second replies</h3>
+        <p>The online path targets under one second end-to-end from incoming iMessage to reply.</p>
+      </div>
+      <div class="feature">
+        <h3>Stage-aware</h3>
+        <p>The agent knows whether this is message three or message fifty, and speaks accordingly.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr" />
+
+  <!-- How it works -->
+  <section class="container" id="how">
+    <div class="section-head">
+      <div class="eyebrow">How it works</div>
+      <h2>Two paths, one relationship.</h2>
+      <p>The offline path handles the expensive analytical work so the online path stays fast. What the coach reads when you text isn't a raw data dump — it's a structured briefing.</p>
+    </div>
+
+    <div class="flow-pair">
+      <div class="flow-card">
+        <header>
+          <h4>Offline path</h4>
+          <span class="pill-chip">Every 6 hours</span>
+        </header>
+<pre>Pison Device
+  → Raw Signals
+  → 18-Module Analysis Pipeline
+    (readiness, HRV, strain, sleep,
+     circadian, patterns)
+  → Longitudinal Statistics
+    (90-day trends, strain/recovery
+     correlation, circadian model)
+  → AI-Generated Briefing
+  → Stored in Database</pre>
+      </div>
+
+      <div class="flow-card">
+        <header>
+          <h4>Online path</h4>
+          <span class="pill-chip">Target &lt; 1s</span>
+        </header>
+<pre>User sends iMessage
+  → Load briefing + conversation
+    history from Database
+  → AI Coach (reasoning over your
+     current physiological state)
+  → Plain-text iMessage reply</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stat highlight (dark section) -->
+  <section class="container">
+    <div class="stat-highlight">
+      <div class="number">97%</div>
+      <div class="caption">
+        <h3>Prompt-cache hit rate at N = 30 simulated agents.</h3>
+        <p>81% cost reduction, 21× faster concurrent briefings, zero rate-limit errors across stress tests. Caching is the hidden win.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research findings -->
+  <section class="container" id="research">
+    <div class="section-head">
+      <div class="eyebrow">Research</div>
+      <h2>Six findings from the lab bench.</h2>
+      <p>Experiments run at MIT Media Lab, Spring 2026 — context architecture, longitudinal memory, and scale-out economics.</p>
+    </div>
+
+    <div class="finding-grid">
+      <article class="finding-card">
+        <div class="image"><img src="assets/ready_score_trajectory.png" alt="READY% trajectory" /></div>
+        <div class="body">
+          <div class="tag">Finding 01 · HW7</div>
+          <h3>Structured briefings beat raw snapshots</h3>
+          <p>90-day READY% trajectories show a measurable quality lift over raw-data prompting.</p>
+        </div>
+      </article>
+
+      <article class="finding-card">
+        <div class="image"><img src="assets/hrv_night_profile.png" alt="HRV night profile" /></div>
+        <div class="body">
+          <div class="tag">Finding 02 · HW7</div>
+          <h3>Schema versioning prevents stale advice</h3>
+          <p>Overnight HRV profiles require freshness guards to avoid coaching on yesterday's body.</p>
+        </div>
+      </article>
+
+      <article class="finding-card">
+        <div class="image"><img src="assets/strain_vs_recovery.png" alt="Strain vs recovery" /></div>
+        <div class="body">
+          <div class="tag">Finding 03 · HW7</div>
+          <h3>Longer windows win</h3>
+          <p>A 30-day window was insufficient; 90 days added correlational signal between strain and recovery.</p>
+        </div>
+      </article>
+
+      <article class="finding-card">
+        <div class="image"><img src="assets/circadian_performance_curve.png" alt="Circadian performance curve" /></div>
+        <div class="body">
+          <div class="tag">Finding 04 · HW8</div>
+          <h3>Concurrent load tuning</h3>
+          <p>The DB connection pool saturates at N&gt;10 — a one-line config fix unlocks full concurrency.</p>
+        </div>
+      </article>
+
+      <article class="finding-card">
+        <div class="image"><img src="assets/stress_sleepiness_heatmap.png" alt="Stress / sleepiness heatmap" /></div>
+        <div class="body">
+          <div class="tag">Finding 05 · HW8</div>
+          <h3>23 seconds vs. 8 minutes</h3>
+          <p>Concurrent briefing generation runs 21× faster than serial at N=30, with zero rate-limit errors.</p>
+        </div>
+      </article>
+
+      <article class="finding-card">
+        <div class="image feature-stat">
+          <div class="big">97%</div>
+          <div class="lbl">prompt cache hit rate</div>
+        </div>
+        <div class="body">
+          <div class="tag">Finding 06 · HW8</div>
+          <h3>Caching is the hidden win</h3>
+          <p>81% cost reduction vs. a no-cache baseline across a simulated 30-user population.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <hr class="hr" />
+
+  <!-- Summary table -->
+  <section class="container">
+    <div class="section-head">
+      <div class="eyebrow">Summary</div>
+      <h2>Three scaled experiments.</h2>
+      <p>Context architecture, offline sync, and cache economics — across a simulated 30-user deployment.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Experiment</th>
+            <th>Variable</th>
+            <th>Finding</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Concurrent load</td>
+            <td>1–30 simultaneous iMessage replies</td>
+            <td>DB connection pool saturates at N&gt;10 — one-line config fix.</td>
+          </tr>
+          <tr>
+            <td>Offline sync scale</td>
+            <td>Serial vs. concurrent briefing generation for N=1–30</td>
+            <td>Concurrent 21× faster at N=30 (23s vs. 8 min), zero rate-limit errors.</td>
+          </tr>
+          <tr>
+            <td>Prompt cache hit rate</td>
+            <td>Cache economics across 30-user population</td>
+            <td>97% hit rate at N=30 — 81% cost reduction vs. no caching.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr class="hr" />
+
+  <!-- API Reference -->
+  <section class="container" id="api">
+    <div class="section-head">
+      <div class="eyebrow">API reference</div>
+      <h2>A closed loop, documented for transparency.</h2>
+    </div>
+
+    <div class="callout">
+      This API is not publicly accessible. The agent is a closed loop between Pison hardware, the Linq iMessage platform, and Anthropic's Claude API. Documented here for research transparency.
+    </div>
+
+    <div class="table-wrap mono">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 100px;">Method</th>
+            <th>Endpoint</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>POST</td>
+            <td>/webhook/linq</td>
+            <td>Receives incoming iMessages and triggers the coaching response.</td>
+          </tr>
+          <tr>
+            <td>GET</td>
+            <td>/auth/google/start</td>
+            <td>Initiates Google Calendar OAuth flow.</td>
+          </tr>
+          <tr>
+            <td>GET</td>
+            <td>/auth/google/callback</td>
+            <td>OAuth callback — stores calendar access token.</td>
+          </tr>
+          <tr>
+            <td>GET</td>
+            <td>/health</td>
+            <td>Service health check.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr class="hr" />
+
+  <!-- Tech Stack -->
+  <section class="container" id="stack">
+    <div class="section-head">
+      <div class="eyebrow">Stack</div>
+      <h2>Eight layers make up the coaching loop.</h2>
+      <p>From device to delivery, every piece of the closed loop.</p>
+    </div>
+
+    <div class="stack-grid">
+      <div class="stack-item">
+        <div class="layer">Coaching AI</div>
+        <div class="tech">Anthropic Claude</div>
+      </div>
+      <div class="stack-item">
+        <div class="layer">Wearable data</div>
+        <div class="tech">Pison · BigQuery</div>
+      </div>
+      <div class="stack-item">
+        <div class="layer">iMessage delivery</div>
+        <div class="tech">Linq API</div>
+      </div>
+      <div class="stack-item">
+        <div class="layer">Backend</div>
+        <div class="tech">FastAPI · Python</div>
+      </div>
+      <div class="stack-item">
+        <div class="layer">Database</div>
+        <div class="tech">PostgreSQL</div>
+      </div>
+      <div class="stack-item">
+        <div class="layer">Scheduling</div>
+        <div class="tech">APScheduler</div>
+      </div>
+      <div class="stack-item">
+        <div class="layer">Hosting</div>
+        <div class="tech">Railway</div>
+      </div>
+      <div class="stack-item">
+        <div class="layer">Observability</div>
+        <div class="tech">Langfuse</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr" />
+
+  <!-- Future work -->
+  <section class="container">
+    <div class="section-head">
+      <div class="eyebrow">Future work</div>
+      <h2>Where this research points next.</h2>
+    </div>
+
+    <div class="future-grid">
+      <div class="future-item">
+        <span class="t">Active learning</span>
+        <span class="s">From briefing to query</span>
+      </div>
+      <div class="future-item">
+        <span class="t">Multi-user deploy</span>
+        <span class="s">Real cohort, not simulated</span>
+      </div>
+      <div class="future-item">
+        <span class="t">Sensor fusion</span>
+        <span class="s">Beyond Pison signals</span>
+      </div>
+      <div class="future-item">
+        <span class="t">On-device inference</span>
+        <span class="s">Closing the loop locally</span>
+      </div>
+      <div class="future-item">
+        <span class="t">Conversational memory</span>
+        <span class="s">Beyond 90 days</span>
+      </div>
+      <div class="future-item">
+        <span class="t">Evaluation harness</span>
+        <span class="s">Automated coaching quality</span>
+      </div>
+      <div class="future-item">
+        <span class="t">Privacy by design</span>
+        <span class="s">Health data, minimized</span>
+      </div>
+      <div class="future-item">
+        <span class="t">Longitudinal trust</span>
+        <span class="s">How it builds over months</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true">
+            <circle cx="11" cy="11" r="10" fill="#c96442"/>
+            <path d="M11 5 L14 11 L11 17 L8 11 Z" fill="#faf9f5"/>
+          </svg>
+          <span>Pison</span>
+        </a>
+        <p>A physiological coaching agent. Research at MIT Media Lab, Spring 2026.</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Research</h5>
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#research">Findings</a></li>
+          <li><a href="#stack">Tech stack</a></li>
+          <li><a href="#api">API reference</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Support</h5>
+        <ul>
+          <li><a href="#">Project overview</a></li>
+          <li><a href="#">Report an issue</a></li>
+          <li><a href="#">Research ethics</a></li>
+          <li><a href="#">Paper (coming soon)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Authors</h5>
+        <ul>
+          <li><a href="#">Daniel Tecum-Puac</a></li>
+          <li><a href="#">Jerry Chen</a></li>
+          <li><a href="#">MIT Media Lab</a></li>
+          <li><a href="#">MAS.664</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Pison AI Agent · MIT Media Lab</span>
+      <span>Terms · Privacy</span>
+    </div>
+  </footer>
+
+</body>
+</html>
